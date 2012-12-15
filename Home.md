@@ -16,10 +16,38 @@ This will add the function _func_  for execution in the gtk main thread, calling
 
 ## Javascript Integration
 
-Through seomthing called "Ophidian" scripting, PyGGI has integration with the javascriptcore engine, that allows:
+PyGGI has integration with the javascriptcore engine, that allows:
 * Export of python modules and classes to javascript, accessible from the javascript code
 * Import of javascript objects/function/classes into Python, allowing use of any included javascript .js lib directly from Python
 * Complete ability to write Python script that mimics javascript to act on the DOM.  No need to write a line of javascript!
+
+### Scripting the DOM through Ophidian
+
+Ophidian is a techonology that is a binding between javascript and Python.  Do not confuse this with a binding to javascriptcore engine.  Python can import javascript objects and export classes and object to javascript.  With Ophidian, the is no need to write any javascript.  For example, a jQuery line:
+
+{{{
+$('.button').button();
+$('.button').click( function(){ $(this).html("Clicked");} );
+}}}
+
+in Ophidian looks like
+
+{{{
+from pyggi.javascript import jquery
+...
+   def button_clicked( index, obj):
+       this = _(obj)
+       this.html("Clicked")
+   _('.button').button();
+   _('.button').click( button_clicked )
+ }}}
+
+There are a few caveats.  The jquery module must be initialized from a context environment (often based from a WebkitWebView):
+
+{{{ jquery.initialize( webkitview.get_env() )}}}
+
+Also, as standard with GTK, execution of Ophidian script must be done within the gtk main loop to take effect.
+
 
 [Installation and System Requirements](https://github.com/nak/pywebkit3/wiki/Installation-and-System-Requirements)
 
