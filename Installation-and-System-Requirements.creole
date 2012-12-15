@@ -1,0 +1,4 @@
+PyGGI - Python Generated Graphical Interface - requires libwebkitgtk be installed prior to running.  It uses Python's ctypes to access the lib directly.  Currently, this is only supported on linux, and libwebkitgtk-3.0.so.0 must be present in your library path.  On Ubuntu to install the latest,  type 
+{code}
+% sudo apt-get install libwebkitgtk-3.0-0
+{code}
