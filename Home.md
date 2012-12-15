@@ -20,3 +20,7 @@ Through seomthing called "Ophidian" scripting, PyGGI has integration with the ja
 * Export of python modules and classes to javascript, accessible from the javascript code
 * Import of javascript objects/function/classes into Python, allowing use of any included javascript .js lib directly from Python
 * Complete ability to write Python script that mimics javascript to act on the DOM.  No need to write a line of javascript!
+
+[Installation and System Requirements](https://github.com/nak/pywebkit3/wiki/Installation-and-System-Requirements)
+
+[Tutorial](https://github.com/nak/pywebkit3/wiki/Tutorial)
