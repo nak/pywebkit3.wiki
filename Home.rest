@@ -32,14 +32,13 @@ $('.button').click( function(){ $(this).html("Clicked");} );
 
 in Ophidian looks like
 
-.. code-block:: python
-
-from pyggi.javascript import jquery
-def button_clicked( index, obj):
+.. code:: python
+  from pyggi.javascript import jquery
+  def button_clicked( index, obj):
     this = _(obj)
     this.html("Clicked")
-_('.button').button();
-_('.button').click( button_clicked )` 
+  _('.button').button();
+  _('.button').click( button_clicked )` 
 
 
 There are a few caveats.  The jquery module must be initialized from a context environment (often based from a WebkitWebView):
