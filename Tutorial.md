@@ -87,5 +87,132 @@ env.get_jsobject( "full.path.name.to.jsobject", can_call = False)
 ```
 The `get_jsobject` method takes the string name of the javascript object to be imported and the can_call attribute, which defaults to a value of False, is used to specify if the jsobject is callable. By default the `alert` javascript function is imported as `pyggi.javascript.alert` and the jQuery `$` operator, if detected, is available as `pyggi.javascript._` (the `_` operator) in Python.
 
+### Example2: Importing Javascript Object into Python
+
+In this example, a simple HTML file is loaded with a colored square.  The HTML file contains javascript that create a Color_Block class object with a method "set_color".  The python code is written to import this "color_block" object and in a thread, continually set the block to different colors until the window is closed.
+
+The html look like:
+```
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <title>Importing Javascript Elements into Python</title>
+  </head>
+
+  <body>
+    <h1>Importing Javascript Elements into Python</h1>
+
+    <div id='color_block_div' style="width:300px;height:200px; background-color:green">
+      <!-- The colored block -->
+    </div>
+    <p>
+      The above color block is being controlled via a javascript class object,
+      accessed through Python
+    </p>
+   <script>
+      /* Create a Color_Block class with a method to set the color of the above div element*?
+     var Color_Block = function(){
+         this.color_block_elem = document.getElementById("color_block_div");
+
+         this.set_color = function( color ){  
+           this.color_block_elem.style.backgroundColor = color;
+         };
+      };
+
+      /* Create the instance */
+      var color_block = new Color_Block();
+   </script>
+
+    <hr>
+     
+<!-- Created: Sun Dec 16 08:55:57 PST 2012 -->
+<!-- hhmts start -->
+Last modified: Sun Dec 16 11:20:19 PST 2012
+<!-- hhmts end -->
+  </body>
+</html>
+```
+
+And the corresponding Python to display it is:
+
+```python
+#!/usr/bin/env python
+from pyggi.gtk3 import GtkWindow, GtkScrolledWindow
+from pyggi import gtk3
+from pyggi.webkit3 import WebKitWebView
+
+#Create the GUI component stack
+window = GtkWindow( gtk3.GTK_WINDOW_TOPLEVEL )
+window.set_default_size( 1200, 800 )
+window.set_title("Example2: Use Python to Manipulate a Javascript Element")
+scrolled = GtkScrolledWindow( None, None )
+window.add( scrolled )
+webview = WebKitWebView()
+scrolled.add( webview )
+
+#open the example html in the view and show all components
+import os.path
+webview.open( os.path.join( os.path.dirname(os.path.abspath(__file__)),"example2.html" ))
+window.show_all()
+
+
+#setup the environment and get the javascript object
+color_block = None
+from pyggi.javascript import ScriptEnv
+env = ScriptEnv( webview)
+#must get the object only when javascript has been processed,
+#so setup callback 
+def import_element():
+    global color_block
+    color_block = env.get_jsobject( "color_block", can_call=False)
+    assert(color_block)
+webview.on_view_ready( import_element )
+
+#set up a loop to continually increment the color
+color = int("00FF00",16)
+def update_color( increment ):
+    global color
+    global color_block
+    hex_color = "#%0.6X"%color
+    color_block.set_color( hex_color )
+    color += increment + (increment/2)*256 + (increment/4)*256*256
+    if color > int('FFFFFF',16):
+        color = 0
+    return False
+
+import threading
+class Thread(threading.Thread):
+
+    def run(self):
+        while self._active:
+            #Must run actualy javascript manipulation in gtk main thread:
+            gobject.idle_add( update_color, 20 )
+            #we put this code in a real Python thread, to be able to
+            #sleep here.  Doing this in the gtk main thread will hamper
+            #the display of the GUI, locking any display updates out
+            #during the sleep call
+            import time
+            time.sleep(0.2)
+        
+thread = Thread()
+thread._active = True
+
+from pyggi import gobject
+#start the color update thread ONLY when view is ready:
+webview.on_view_ready( thread.start )
+
+def do_quit():
+    thread._active = False
+    gtk3.main_quit()
+    
+#on delete of window, exit:
+window.connect( "delete-event", do_quit )
+
+def main():
+    gtk3.main()
+
+if __name__ == "__main__":
+    main()
+```
 
   
