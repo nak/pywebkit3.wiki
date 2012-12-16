@@ -4,7 +4,9 @@ PyGGI stands for Python Graphical Generated Interface.  It is a binding for GTk,
 
 PyGGI's API is faithful to the underlying C API, with a few exceptions.  One exception is how signals and callbacks are implemented.  PyGGI makes the connection explicit as methods of a class, rather than a string-based (hidden) API.  So a signal connection like "on-view-ready" for the WebKitWebView class becomes a method
 
-```def on_view_read(self, callback)```
+```python
+def on_view_read(self, callback)
+```
 
 
 The callback in such a case must match the signature in number of parameters for that signal as defined in the underlying system. Also, the GObject's idle_add function in Python has the signature
@@ -25,13 +27,13 @@ PyGGI has integration with the javascriptcore engine, that allows:
 
 Ophidian is a techonology that is a binding between javascript and Python.  Do not confuse this with a binding to javascriptcore engine.  Python can import javascript objects and export classes and object to javascript.  With Ophidian, the is no need to write any javascript.  For example, a jQuery line:
 
-```
+```javascript
 $('.button').button();
 $('.button').click( function(){ $(this).html("Clicked");} );
 ```
 in Ophidian looks like
 
-```
+```python
 from pyggi.javascript import jquery
   ...
   def button_clicked( index, obj):
@@ -43,7 +45,7 @@ _('.button').click( button_clicked )`
 
 There are a few caveats.  The jquery module must be initialized from a context environment (often based from a WebkitWebView):
 
-```
+```javascript
 jquery.initialize( webkitview.get_env() )
 ```
 
