@@ -215,4 +215,143 @@ if __name__ == "__main__":
     main()
 ```
 
-  
+### Example 3: Exporting from Python to Javascript
+
+In this example, we implement the class and methods to update the color block in Python, and create the controller object via javasctript.  The html javascript is minimal:
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <title>Importing Javascript Elements into Python</title>
+  </head>
+
+  <body>
+    <h1>Importing Javascript Elements into Python</h1>
+
+    <div id='color_block_div' style="width:300px;height:200px; background-color:green">
+      <!-- The colored block -->
+    </div>
+    <p>
+      The above color block is being controlled via a javascript class object,
+      accessed through Python
+    </p>
+   <script>
+      /* Create a Color_Block from a python class and call a method to start 
+      color updates*/
+      var color_block = Color_Block.new_("color_block" , 19);
+     document.setDivBgColor = function( elem, color){
+         elem.style.backgroundColor = color;
+      }
+      color_block.start()
+   </script>
+
+    <hr>
+     
+<!-- Created: Sun Dec 16 08:55:57 PST 2012 -->
+<!-- hhmts start -->
+Last modified: Sun Dec 16 11:20:19 PST 2012
+<!-- hhmts end -->
+  </body>
+</html>
+```
+
+The python look like:
+```python
+#!/usr/bin/env python
+from pyggi import gobject
+from pyggi.gtk3 import GtkWindow, GtkScrolledWindow
+from pyggi import gtk3
+from pyggi.webkit3 import WebKitWebView
+
+#Create the GUI component stack
+window = GtkWindow( gtk3.GTK_WINDOW_TOPLEVEL )
+window.set_default_size( 1200, 800 )
+window.set_title("Example2: Use Python to Manipulate a Javascript Element")
+scrolled = GtkScrolledWindow( None, None )
+window.add( scrolled )
+webview = WebKitWebView()
+scrolled.add( webview )
+
+#open the example html in the view and show all components
+import os.path
+webview.open( os.path.join( os.path.dirname(os.path.abspath(__file__)),"example3.html" ))
+window.show_all()
+
+
+from pyggi.javascript import JavascriptClass, ScriptEnv
+from pyggi import javascript
+import threading
+active = True
+
+class Color_Block( JavascriptClass , threading.Thread):
+    """
+    By inheriting from the JavscriptClass, any instance
+    of this class are automatically available to javascript.
+    Also, using the ScripEnv object, one can export the module
+    containing any JavascriptClass's and any classes within that module
+    or submodules will be exported to javascript.  In javscript,
+    an object of type Color Block can be create, for example, by calling
+    Color_Block.new_()
+    """
+    def __init__(self, env, color_increment):
+        #Important to chain to superclasses
+        JavascriptClass.__init__(self, env, "Color_Block")
+        threading.Thread.__init__(self)
+        self._increment = color_increment
+        self._color = int("00FF00",16)
+        self._color_block_div = None #must set this when env ready
+        
+    def set_color(self):
+        if not self._color_block_div:
+            import logging
+            logging.error("DOCUMENT IS %s"%javascript.document.getElementById)
+            self._color_block_div = javascript.document.getElementById("color_block_div")
+            assert(self._color_block_div!=None)
+        hex_color = "#%0.6X"%self._color
+        #
+        #
+        # Setting properties like elem.style.backgrhoundColor = color
+        # will NOT work at Python layer.  Javascript must process these
+        # types of commands in a special manner
+        #
+        # So  we have to set up an explicit function to set color
+        # Probably best, then, to use jQuery (see later examples)
+        #
+        #
+        javascript.document.setDivBgColor(self._color_block_div , hex_color )
+        self._color += self._increment + (self._increment/2)*256 + \
+                       (self._increment/4)*256*256
+        if self._color > int('FFFFFF',16):
+            self._color = 0
+        return False
+
+    def run(self):
+        global active
+        while active:
+            #Must run actualy javascript manipulation in gtk main thread:
+            gobject.idle_add( self.set_color )
+            #we put this code in a real Python thread, to be able to
+            #sleep here.  Doing this in the gtk main thread will hamper
+            #the display of the GUI, locking any display updates out
+            #during the sleep call
+            import time
+            time.sleep(0.2)
+
+#Make the class available to javascript:        
+env = ScriptEnv( webview )
+Color_Block.export_class( env, None)#global namespace
+
+def do_quit():
+    active = False
+    gtk3.main_quit()
+    
+#on delete of window, exit:
+window.connect( "delete-event", do_quit )
+
+def main():
+    gtk3.main()
+
+if __name__ == "__main__":
+    main()
+```
+
