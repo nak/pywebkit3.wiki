@@ -1,4 +1,4 @@
-PyGGI is,  with few exceptions, faithful to the API provided via the associated C interface in GTK+ and [WebkitGTK+](http://webkitgtk.org/reference/webkitgtk/stable/index.html) Reference Manuals.  The binding is placed in a Python class context following basic rules.  For example, the C interface
+PyGGI is,  with few exceptions, faithful to the API provided via the associated C interface in [GTK+](http://developer.gnome.org/gtk3/stable/) and [WebkitGTK+](http://webkitgtk.org/reference/webkitgtk/stable/index.html) Reference Manuals.  The binding is placed in a Python class context following basic rules.  For example, the C interface
 
 ```C
 const gchar *       webkit_web_view_get_title           (WebKitWebView *web_view);
@@ -36,6 +36,12 @@ quits the main loop, and
 gobject.idle_add( func, arg1, arg2, ...)
 ```
 
-is the familiar GTK gobject_idle_add that makes a callback to func within the GTK main loop.  This follows the GTK thread model, and the reader should refer to the GTK documentation for the threading model used in GTK.  When invoked within the GTK main loop, the Python callback will be invoked as `funct(args1,arg2,...)`.
+is the familiar GTK gobject_idle_add that makes a callback to func within the GTK main loop.  This follows the GTK thread model, and the reader should refer to the GTK documentation for the threading model used in GTK.  When invoked within the GTK main loop, the Python callback will be invoked as `func(args1,arg2,...)`.
+
+## Example Code
+This section provides a few coding examples of how to use the PyGGI modules.  
+
+_Example 1:_ Loading of a webpage.   The code below shows a simple script that creates a web view that loads a specified URL.
+```
 
   
