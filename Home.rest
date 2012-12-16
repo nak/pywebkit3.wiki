@@ -10,8 +10,8 @@ def on_view_read(self, callback)
 
 The callback in such a case must match the signature in number of parameters for that signal as defined in the underlying system. Also, the GObject's idle_add function in Python has the signature
 
-.. code-block::python
-  gobject.idle_add( func, arg1, arg3, arg3,...)
+.. code-block:: python
+gobject.idle_add( func, arg1, arg3, arg3,...)
 
 This will add the function _func_  for execution in the gtk main thread, calling func with the arbitrary number of arguments provided.  Returning True from this function will continue to execute the function during idle periods of time within the gtk main loop.
 
