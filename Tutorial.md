@@ -67,6 +67,25 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+## Ophidian: Using Python to interact with the DOM
+Ophidian is a technology that allows you to interact directly with the DOM without the need to write a single line of javascript.  Ophidian allows import of existing javascript symbols (e.g. the "$" operator of jQuery) into Python and wholly usable within the Python source code.   Ophidian also allows export of Python classes and object dervied from the Python JavascriptClass to be available to javascript as well.
+
+In order to make the javascript environment available to Python, an instantiation of a `pyggi.javascript.ScriptEnv` must be made:
+
+```python
+...create webview ...
+
+from pyggi.javascript import ScriptEnv
+context = webview.get_main_frame().get_global_context()
+env = ScriptEnv( context )
+
+```
+### Importing Javascript objects to Python
+One can then use the `env` object created to import items from the javscript exceution layer:
+```
+env.get_jsobject( "full.path.name.to.jsobject", can_call = False)
+```
+The `get_jsobject` method takes the string name of the javascript object to be imported and the can_call attribute, which defaults to a value of False, is used to specify if the jsobject is callable. By default the `alert` javascript function is imported as `pyggi.javascript.alert` and the jQuery `$` operator, if detected, is available as `pyggi.javascript._` (the `_` operator) in Python.
 
 
   
