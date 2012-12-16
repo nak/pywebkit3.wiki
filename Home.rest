@@ -51,6 +51,7 @@ Also, as standard with GTK, execution of Ophidian script must be done within the
 
 
 `Installation and System Requirements`_
-.. _Installation and System Requirements: https://github.com/nak/pywebkit3/wiki/Installation-and-System-Requirements
+.. _Installation and System Requirements: 
+https://github.com/nak/pywebkit3/wiki/Installation-and-System-Requirements
 
 [Tutorial](https://github.com/nak/pywebkit3/wiki/Tutorial)
