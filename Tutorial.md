@@ -135,7 +135,7 @@ Last modified: Sun Dec 16 11:20:19 PST 2012
 
 And the corresponding Python to display it is:
 
-```python
+```Python
 #!/usr/bin/env python
 from pyggi.gtk3 import GtkWindow, GtkScrolledWindow
 from pyggi import gtk3
