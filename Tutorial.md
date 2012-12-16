@@ -26,13 +26,15 @@ gtk3.main()
 
 is the gtk_main() loop familiar to GTK programmers in C.  
 
-```
+```python
 gtk3.main_quit()
 ```
 
 quits the main loop, and
 
-```gobject.idle_add( func, arg1, arg2, ...)```
+```python
+gobject.idle_add( func, arg1, arg2, ...)
+```
 
 is the familiar GTK gobject_idle_add that makes a callback to func within the GTK main loop.  This follows the GTK thread model, and the reader should refer to the GTK documentation for the threading model used in GTK.  When invoked within the GTK main loop, the Python callback will be invoked as `funct(args1,arg2,...)`.
 
