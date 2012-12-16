@@ -255,7 +255,7 @@ Last modified: Sun Dec 16 11:20:19 PST 2012
 </html>
 ```
 
-The python look like:
+The python looks like:
 ```python
 #!/usr/bin/env python
 from pyggi import gobject
