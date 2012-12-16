@@ -8,9 +8,9 @@ PyGGI's API is faithful to the underlying C API, with a few exceptions.  One exc
 }}}
 
 The callback in such a case must match the signature in number of parameters for that signal as defined in the underlying system. Also, the GObject's idle_add function in Python has the signature
-{{{
+
   gobject.idle_add( func, arg1, arg3, arg3,...)
-}}}
+
 This will add the function _func_  for execution in the gtk main thread, calling func with the arbitrary number of arguments provided.  Returning True from this function will continue to execute the function during idle periods of time within the gtk main loop.
 
 
@@ -25,22 +25,22 @@ PyGGI has integration with the javascriptcore engine, that allows:
 
 Ophidian is a techonology that is a binding between javascript and Python.  Do not confuse this with a binding to javascriptcore engine.  Python can import javascript objects and export classes and object to javascript.  With Ophidian, the is no need to write any javascript.  For example, a jQuery line:
 
-{{{
-$('.button').button();
+`
+`$('.button').button();
 $('.button').click( function(){ $(this).html("Clicked");} );
-}}}
+
 
 in Ophidian looks like
+`
 
-{{{
-from pyggi.javascript import jquery
+`from pyggi.javascript import jquery
 ...
    def button_clicked( index, obj):
        this = _(obj)
        this.html("Clicked")
    _('.button').button();
    _('.button').click( button_clicked )
- }}}
+ 
 
 There are a few caveats.  The jquery module must be initialized from a context environment (often based from a WebkitWebView):
 
