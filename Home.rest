@@ -53,7 +53,7 @@ See the Python_ home page for info.
 
 .. _Python: http://www.python.org
 Installation and System Requirements_ a
-.. _Requirements: 
-https://github.com/nak/pywebkit3/wiki/Installation-and-System-Requirements
+
+.. _Requirements: https://github.com/nak/pywebkit3/wiki/Installation-and-System-Requirements
 
 [Tutorial](https://github.com/nak/pywebkit3/wiki/Tutorial)
