@@ -51,10 +51,8 @@ Also, as standard with GTK, execution of Ophidian script must be done within the
 
 See the Python_ home page for info.
 
-`Write to me`_ with your questions.
-
 .. _Python: http://www.python.org
-Installation and System Requirements_
+Installation and System Requirements_ a
 .. _Requirements: 
 https://github.com/nak/pywebkit3/wiki/Installation-and-System-Requirements
 
