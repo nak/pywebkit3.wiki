@@ -49,7 +49,11 @@ jquery.initialize( webkitview.get_env() )
 
 Also, as standard with GTK, execution of Ophidian script must be done within the gtk main loop to take effect.
 
+See the Python_ home page for info.
 
+`Write to me`_ with your questions.
+
+.. _Python: http://www.python.org
 Installation and System Requirements_
 .. _Requirements: 
 https://github.com/nak/pywebkit3/wiki/Installation-and-System-Requirements
