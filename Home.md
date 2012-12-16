@@ -30,6 +30,7 @@ $('.button').click( function(){ $(this).html("Clicked");} );`
 `
 
 in Ophidian looks like
+
 `
 from pyggi.javascript import jquery`
 
