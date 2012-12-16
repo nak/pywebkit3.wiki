@@ -44,7 +44,9 @@ from pyggi.javascript import jquery
 
 There are a few caveats.  The jquery module must be initialized from a context environment (often based from a WebkitWebView):
 
-{{{ jquery.initialize( webkitview.get_env() )}}}
+{{{
+ jquery.initialize( webkitview.get_env() )
+}}}
 
 Also, as standard with GTK, execution of Ophidian script must be done within the gtk main loop to take effect.
 
