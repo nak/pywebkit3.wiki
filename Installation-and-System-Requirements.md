@@ -8,6 +8,8 @@ On Windows see the [all-in-one-installer](http://opensourcepack.blogspot.com/201
 
 PyGGI itself is available on PyPi and can be installed via easy_install or pip:
 
-{{{% sudo easy_install PyGGI}}}
+```bash
+% sudo easy_install PyGGI
+```
 
 or equivalent on Windows. It is assumed that python 2.7 and Python setuptools are installed prior to any attempt to install PyGGI.
