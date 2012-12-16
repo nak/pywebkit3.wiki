@@ -3,9 +3,8 @@ Welcome to the PyGGI wiki!
 PyGGI stands for Python Graphical Generated Interface.  It is a binding for GTk, GDK, WebkitGTK and supporting libraries.  It uses ctypes exclusively to create the binding, thereby elminating problems with native Python code and cross-platform availability.  
 
 PyGGI's API is faithful to the underlying C API, with a few exceptions.  One exception is how signals and callbacks are implemented.  PyGGI makes the connection explicit as methods of a class, rather than a string-based (hidden) API.  So a signal connection like "on-view-ready" for the WebKitWebView class becomes a method
-{{{
-   def on_view_read(self, callback)
-}}}
+
+`   def on_view_read(self, callback)`
 
 The callback in such a case must match the signature in number of parameters for that signal as defined in the underlying system. Also, the GObject's idle_add function in Python has the signature
 `
@@ -33,12 +32,18 @@ $('.button').click( function(){ $(this).html("Clicked");} );`
 in Ophidian looks like
 `
 from pyggi.javascript import jquery`
+
 `...`
 `   def button_clicked( index, obj):`
+
 `       this = _(obj)`
+
 `       this.html("Clicked")`
+
 `   _('.button').button();`
+
 `  _('.button').click( button_clicked )` 
+
 
 There are a few caveats.  The jquery module must be initialized from a context environment (often based from a WebkitWebView):
 
