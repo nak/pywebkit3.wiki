@@ -34,6 +34,7 @@ in Ophidian looks like
 
 .. code-block:: python
 from pyggi.javascript import jquery
+   `...`
    def button_clicked( index, obj):
        this = _(obj)
        this.html("Clicked")
