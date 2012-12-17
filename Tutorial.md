@@ -354,4 +354,124 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+### Example 4: Look ma, no Javascript!
 
+This example uses only Python to manipulate the DOM. It also uses the jquery "$" operator (imported as "_" in Python), through the provided `pyggi.javascript.jquery` module.
+
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <title>Importing Javascript Elements into Python</title>
+    <script type='text/javascript' src='http://code.jquery.com/jquery-1.8.3.min.js'></script>
+  </head>
+
+  <body>
+    <h1>Importing Javascript Elements into Python</h1>
+
+    <div id='color_block_div' style="width:300px;height:200px; background-color:green">
+      <!-- The colored block -->
+    </div>
+    <p>
+      The above color block is being controlled purely from Ophidian scripting, in Python.  No javascript written here, just leveraging the javascript written as part of the jquery lib inclusion!
+    </p>
+    <hr>
+     
+<!-- Created: Sun Dec 16 08:55:57 PST 2012 -->
+<!-- hhmts start -->
+Last modified: Sun Dec 16 15:56:27 PST 2012
+<!-- hhmts end -->
+  </body>
+</html>
+```
+and here is the Python:
+```
+#!/usr/bin/env python
+from pyggi import gobject
+from pyggi.gtk3 import GtkWindow, GtkScrolledWindow
+from pyggi import gtk3
+from pyggi.webkit3 import WebKitWebView
+
+#Create the GUI component stack
+window = GtkWindow( gtk3.GTK_WINDOW_TOPLEVEL )
+window.set_default_size( 1200, 800 )
+window.set_title("Example2: Use Python to Manipulate a Javascript Element")
+scrolled = GtkScrolledWindow( None, None )
+window.add( scrolled )
+webview = WebKitWebView()
+scrolled.add( webview )
+
+#open the example html in the view and show all components
+import os.path
+webview.open( os.path.join( os.path.dirname(os.path.abspath(__file__)),"example4.html" ))
+window.show_all()
+
+
+from pyggi.javascript import JavascriptClass, ScriptEnv
+from pyggi import javascript
+import threading
+active = True
+
+class Color_Block( JavascriptClass , threading.Thread):
+    """
+    By inheriting from the JavscriptClass, any instance
+    of this class are automatically available to javascript.
+    Also, using the ScripEnv object, one can export the module
+    containing any JavascriptClass's and any classes within that module
+    or submodules will be exported to javascript.  In javscript,
+    an object of type Color Block can be create, for example, by calling
+    Color_Block.new_()
+    """
+    def __init__(self, env, color_increment):
+        #Important to chain to superclasses
+        JavascriptClass.__init__(self, env, "Color_Block")
+        threading.Thread.__init__(self)
+        self._increment = color_increment
+        self._color = int("00FF00",16)
+        self._color_block_div = None #must set this when env ready
+        
+    def set_color(self):
+        from pyggi.javascript.jquery import _
+        hex_color = "#%0.6X"%self._color
+        _('#color_block_div').css('background-color',hex_color)
+        width = self._color/int('FFFF',16) + 100
+        height = 456 - width
+        _('#color_block_div').css('width', width)
+        _('#color_block_div').css('height', height)
+        self._color += self._increment + (self._increment/2)*256 + \
+                       (self._increment/4)*256*256
+        if self._color > int('FFFFFF',16):
+            self._color = 0
+        return False
+
+    def run(self):
+        global active
+        while active:
+            #Must run actualy javascript manipulation in gtk main thread:
+            gobject.idle_add( self.set_color )
+            #we put this code in a real Python thread, to be able to
+            #sleep here.  Doing this in the gtk main thread will hamper
+            #the display of the GUI, locking any display updates out
+            #during the sleep call
+            import time
+            time.sleep(0.2)
+
+#Make the class available to javascript:        
+env = ScriptEnv( webview )
+color_block = Color_Block( env , 19)
+webview.on_view_ready( color_block.start )
+
+
+def do_quit():
+    active = False
+    gtk3.main_quit()
+    
+#on delete of window, exit:
+window.connect( "delete-event", do_quit )
+
+def main():
+    gtk3.main()
+
+if __name__ == "__main__":
+    main()
+```
