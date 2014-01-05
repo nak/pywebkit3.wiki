@@ -110,7 +110,7 @@ The html look like:
       accessed through Python
     </p>
    <script>
-      /* Create a Color_Block class with a method to set the color of the above div element*?
+      /* Create a Color_Block class with a method to set the color of the above div element*/
      var Color_Block = function(){
          this.color_block_elem = document.getElementById("color_block_div");
 
