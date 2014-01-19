@@ -47,10 +47,10 @@ _('.button').button();
 _('.button').click( button_clicked )`
 ```
 
-There are a few caveats.  The jquery module must be initialized from a context environment (often based from a WebkitWebView):
+There are a few points of interest.  Each browser window has its own javascript environment, and the code manipulating a browser page must first call jquery.initialize using the target environment; this function returns the jquery object, equivalent to the "$" object/operator. 
 
-```javascript
-jquery.initialize( webkitview.get_env() )
+```
+jq = jquery.initialize( webkitview.get_env() )
 ```
 
 Also, as standard with GTK, execution of Ophidian script must be done within the gtk main loop to take effect.
