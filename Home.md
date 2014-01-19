@@ -36,7 +36,11 @@ in Ophidian looks like
 ```python
 from pyggi.javascript import jquery
   ...
-  def button_clicked( index, obj):
+browser = ... << create browser window >> ...
+  ...
+
+_ = jquery.initialize( browser.ge_env() ) #each browser window has a unique javascript environment
+def button_clicked( index, obj):
     this = _(obj)
     this.html("Clicked")
 _('.button').button();
