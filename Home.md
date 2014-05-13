@@ -5,13 +5,11 @@ PyGGI stands for Python Graphical Generated Interface.  It is a binding for GTk,
 PyGGI's API is faithful to the underlying C API, with a few exceptions.  One exception is how signals and callbacks are implemented.  PyGGI makes the connection explicit as methods of a class, rather than a string-based (hidden) API.  So a signal connection like "on-view-ready" for the WebKitWebView class becomes a method
 
 ```python
-def on_view_read(self, callback)
+def on_view_ready(self, callback)
 ```
 
 
-The callback in such a case must match the signature in number of parameters for that signal as defined in the underlying system. Also, the GObject's idle_add function in Python has the signature
-
-i have a question for you.  shaelyn saw the news on the massacre.  and i have had a hard time with it, but she kept asking questions likegobject.idle_add( func, arg1, arg3, arg3,...)
+The callback in such a case must match the signature in number of parameters for that signal as defined in the underlying system. Also, the GObject's idle_add function in Python has the signature gobject.idle_add( func, arg1, arg3, arg3,...)
 
 This will add the function _func_  for execution in the gtk main thread, calling func with the arbitrary number of arguments provided.  Returning True from this function will continue to execute the function during idle periods of time within the gtk main loop.
 
