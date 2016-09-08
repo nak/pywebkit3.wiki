@@ -70,20 +70,18 @@ if __name__ == "__main__":
 ## Ophidian: Using Python to interact with the DOM
 Ophidian is a technology that allows you to interact directly with the DOM without the need to write a single line of javascript.  Ophidian allows import of existing javascript symbols (e.g. the "$" operator of jQuery) into Python and wholly usable within the Python source code.   Ophidian also allows export of Python classes and object dervied from the Python JavascriptClass to be available to javascript as well.
 
-In order to make the javascript environment available to Python, an instantiation of a `pyggi.javascript.ScriptEnv` must be made:
+In order to make the javascript environment available to Python, you must access it through its context:
 
 ```python
 ...create webview ...
 
-from pyggi.javascript import ScriptEnv
 context = webview.get_main_frame().get_global_context()
-env = ScriptEnv( context )
 
 ```
 ### Importing Javascript objects to Python
 One can then use the `env` object created to import items from the javscript exceution layer:
 ```
-env.get_jsobject( "full.path.name.to.jsobject", can_call = False)
+context.get_jsobject( "full.path.name.to.jsobject", can_call = False)
 ```
 The `get_jsobject` method takes the string name of the javascript object to be imported and the can_call attribute, which defaults to a value of False, is used to specify if the jsobject is callable. By default the `alert` javascript function is imported as `pyggi.javascript.alert` and the jQuery `$` operator, if detected, is available as `pyggi.javascript._` (the `_` operator) in Python.
 
@@ -158,13 +156,12 @@ window.show_all()
 
 #setup the environment and get the javascript object
 color_block = None
-from pyggi.javascript import ScriptEnv
-env = ScriptEnv( webview)
+context = webview.get_frame().get_global_context()
 #must get the object only when javascript has been processed,
 #so setup callback 
 def import_element():
     global color_block
-    color_block = env.get_jsobject( "color_block", can_call=False)
+    color_block = context.get_jsobject( "color_block", can_call=False)
     assert(color_block)
 webview.on_view_ready( import_element )
 
@@ -278,7 +275,7 @@ webview.open( os.path.join( os.path.dirname(os.path.abspath(__file__)),"example3
 window.show_all()
 
 
-from pyggi.javascript import JavascriptClass, ScriptEnv
+from pyggi.javascript import JavascriptClass
 from pyggi import javascript
 import threading
 active = True
@@ -287,15 +284,15 @@ class Color_Block( JavascriptClass , threading.Thread):
     """
     By inheriting from the JavscriptClass, any instance
     of this class are automatically available to javascript.
-    Also, using the ScripEnv object, one can export the module
+    Also, using the javascript environment's global context, one can export the module
     containing any JavascriptClass's and any classes within that module
     or submodules will be exported to javascript.  In javscript,
     an object of type Color Block can be create, for example, by calling
     Color_Block.new_()
     """
-    def __init__(self, env, color_increment):
+    def __init__(self, context, color_increment):
         #Important to chain to superclasses
-        JavascriptClass.__init__(self, env, "Color_Block")
+        JavascriptClass.__init__(self, context, "Color_Block")
         threading.Thread.__init__(self)
         self._increment = color_increment
         self._color = int("00FF00",16)
@@ -338,8 +335,8 @@ class Color_Block( JavascriptClass , threading.Thread):
             time.sleep(0.2)
 
 #Make the class available to javascript:        
-env = ScriptEnv( webview )
-Color_Block.export_class( env, None)#global namespace
+context = webview.get_frame().get_global_context()
+Color_Block.export_class( context, None)#global namespace
 
 def do_quit():
     active = False
@@ -407,7 +404,7 @@ webview.open( os.path.join( os.path.dirname(os.path.abspath(__file__)),"example4
 window.show_all()
 
 
-from pyggi.javascript import JavascriptClass, ScriptEnv
+from pyggi.javascript import JavascriptClass
 from pyggi import javascript
 import threading
 active = True
@@ -457,7 +454,7 @@ class Color_Block( JavascriptClass , threading.Thread):
             time.sleep(0.2)
 
 #Make the class available to javascript:        
-env = ScriptEnv( webview )
+context = webview.get_frame().get_global_context()
 color_block = Color_Block( env , 19)
 webview.on_view_ready( color_block.start )
 
